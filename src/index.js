@@ -1,6 +1,3 @@
-const isNumber = require("is-number");
-const ms = require("ms");
-function describe(value) {
-  return isNumber(value) ? `number ${value}` : `not a number: ${value}`;
-}
-module.exports = { describe, oneMinute: ms("1m") };
+const _ = require("lodash");
+const minimist = require("minimist");
+module.exports = { args: minimist(process.argv.slice(2)), unique: (a) => _.uniq(a) };
